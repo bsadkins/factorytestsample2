@@ -1,0 +1,9 @@
+{
+  "description": "Bump version whenever a template changes. test/prompts/test_templates.py checks the hashes.",
+  "version": "1.0.0",
+  "sha256": {
+    "summary-template.txt": "0877f88f2bba690c04b5914752f07dd2165bdc34c82aeb176bcea4c2bba74d23",
+    "rca-template.txt": "ed6e0ea34a4d39de287d77515746c23fe1824dce7e7ad20aa3b63a28ceea0dd9",
+    "lifecycle-template.txt": "1af8eb0251f205b093cb6adf3a1f541dc5990c5c7d311c82803c37da581aec07"
+  }
+}

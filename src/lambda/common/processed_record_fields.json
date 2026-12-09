@@ -1,0 +1,23 @@
+{
+  "description": "Processed record fields, in order. Read by common/records.py and by the Glue table definition in lib/constructs/analytics.ts.",
+  "fields": [
+    "caseId",
+    "displayId",
+    "subject",
+    "serviceCode",
+    "categoryCode",
+    "severityCode",
+    "submittedBy",
+    "timeCreated",
+    "Case_Retrieval_Date",
+    "Case_Summary",
+    "RCA_Category",
+    "RCA_Reason",
+    "RCA_Retrieval_Date",
+    "Lifecycle_Category",
+    "Lifecycle_Reason",
+    "Lifecycle_Retrieval_Date",
+    "Model_Id",
+    "Prompt_Version"
+  ]
+}

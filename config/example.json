@@ -1,0 +1,32 @@
+{
+  "$schema": "./schema.json",
+  "uniqueId": "ciprod",
+  "orgId": "o-exampleorg1",
+  "managementAccountId": "111111111111",
+  "region": "us-east-1",
+  "environment": "prod",
+  "enableAnalytics": true,
+  "enableMcp": true,
+  "memberRoleTargets": [
+    "r-exam"
+  ],
+  "memberRoleName": "Support-Case-Analysis-Role",
+  "bedrockModelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "bedrockMaxTokens": 1000,
+  "bedrockMaxConcurrency": 2,
+  "lookbackMonths": 12,
+  "rawRetentionDays": 90,
+  "processedIaTransitionDays": 90,
+  "logRetentionDays": 90,
+  "alarmEmail": "cloud-ops@example.com",
+  "mcpAllowedPrincipals": [
+    "arn:aws:iam::111111111111:role/CaseInsightsAnalyst"
+  ],
+  "schedules": {
+    "accountLookup": "cron(0 0 * * ? *)",
+    "cleanup": "cron(0 22 * * ? *)",
+    "crawler": "cron(0 9 * * ? *)"
+  },
+  "dlqMaxReceiveCount": 3,
+  "athenaBytesScannedCutoffBytes": 1073741824
+}

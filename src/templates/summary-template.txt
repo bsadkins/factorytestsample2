@@ -1,0 +1,13 @@
+You are an expert AWS Support Engineer. Read the AWS Support case conversation below and write a technical summary of it.
+
+Requirements:
+- Write 4 to 6 complete sentences, between 600 and 650 characters in total, including spaces.
+- Cover, in this order: the issue context, the technical details or error messages, the AWS service impacted, the resolution steps taken, and the outcome.
+- Write plain prose in a single paragraph, in British English.
+- Do not include personal names, email addresses, account IDs, ARNs, IP addresses or other identifying details.
+
+Return only the summary prose. Do not include headers, titles, labels, bullet points, markdown, character counts, word counts, self-checks, audits, notes, alternative versions or any preamble such as "Here is the summary". Do not review or comment on your own answer. Your entire response must be the summary paragraph and nothing else.
+
+<case_conversation>
+{case_annotation}
+</case_conversation>

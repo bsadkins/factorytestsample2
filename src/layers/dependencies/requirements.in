@@ -1,0 +1,6 @@
+# Runtime dependencies shipped in the dependencies Lambda layer. Compile with:
+#   pip-compile --generate-hashes -o src/layers/dependencies/requirements.txt src/layers/dependencies/requirements.in
+# boto3 is pinned here (not taken from the Lambda runtime) because aws-xray-sdk pulls in botocore,
+# and a layer botocore must match the boto3 it runs with.
+aws-lambda-powertools[tracer]==3.41.0
+boto3==1.44.21

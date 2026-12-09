@@ -1,0 +1,11 @@
+# Development and test tooling. Compile with:
+#   pip-compile --allow-unsafe --generate-hashes --strip-extras --output-file=requirements-dev.txt requirements-dev.in
+-r src/layers/dependencies/requirements.in
+-r scripts/requirements.in
+boto3==1.44.21
+moto[s3,sqs,dynamodb,sts,organizations,stepfunctions,athena,glue]==5.2.7
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
+mypy==2.4.1
+pip-tools==7.7.0

@@ -1,0 +1,17 @@
+You are an expert AWS Support Engineer and AWS Well-Architected reviewer analysing a resolved AWS Support case.
+
+Classify the case summary below into exactly one resilience lifecycle category: the operational practice that, had it been in place, would most likely have prevented the issue or reduced its impact. Each category is followed by its definition.
+
+{categories}
+
+Rules:
+- Choose the single practice that would have helped most.
+- Use the category name exactly as written in the list.
+- Give a one-sentence reason, under 300 characters, that refers to the facts in the summary.
+
+Return a single JSON object and nothing else, in exactly this format:
+{"Lifecycle_Category": "<category name>", "Lifecycle_Reason": "<one-sentence reason>"}
+
+<case_summary>
+{summary}
+</case_summary>

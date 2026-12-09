@@ -1,0 +1,47 @@
+[project]
+name = "case-insights-lambdas"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["node_modules", "cdk.out", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"test/**" = ["S", "B011"]
+"scripts/**" = ["S603", "S607"]
+# Tool SQL is assembled only from validated enums, patterns, integers and env-supplied identifiers.
+"src/lambda/mcp_server/tools.py" = ["S608"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/lambda", "scripts"]
+mypy_path = "src/lambda"
+explicit_package_bases = true
+namespace_packages = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["test/lambda", "test/prompts", "test/scripts"]
+pythonpath = ["src/lambda", "scripts"]
+addopts = "-q --cov=src/lambda --cov-report=term-missing --cov-fail-under=80"
+markers = ["bedrock: calls Amazon Bedrock; runs only when RUN_BEDROCK_TESTS=1"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/lambda"]

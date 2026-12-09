@@ -1,0 +1,47 @@
+{
+  "name": "case-insights",
+  "version": "1.0.0",
+  "description": "Serverless AWS Support case insights for AWS Organizations, built with AWS CDK v2 and Amazon Bedrock.",
+  "license": "MIT-0",
+  "private": true,
+  "bin": {
+    "case-insights": "bin/case-insights.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "cdk": "cdk",
+    "lint": "npm run lint:ts && npm run lint:py",
+    "lint:ts": "eslint .",
+    "lint:py": "python3 -m ruff check . && python3 -m ruff format --check .",
+    "typecheck": "npm run typecheck:ts && npm run typecheck:py",
+    "typecheck:ts": "tsc --noEmit",
+    "typecheck:py": "python3 -m mypy",
+    "test": "npm run test:py && npm run test:cdk",
+    "test:py": "python3 -m pytest",
+    "test:cdk": "jest",
+    "test:prompts:live": "RUN_BEDROCK_TESTS=1 python3 -m pytest test/prompts -m bedrock --no-cov",
+    "synth": "node scripts/synth-all.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run test:py && npm run test:cdk && npm run synth"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "20.19.43",
+    "aws-cdk": "2.1149.0",
+    "eslint": "10.16.0",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "cdk-nag": "2.38.2",
+    "constructs": "10.8.1",
+    "source-map-support": "0.5.21"
+  }
+}

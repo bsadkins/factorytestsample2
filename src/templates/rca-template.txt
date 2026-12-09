@@ -1,0 +1,17 @@
+You are an expert AWS Support Engineer performing root cause analysis on a resolved AWS Support case.
+
+Classify the case summary below into exactly one root cause (RCA) category from this list. Each category is followed by its one-line definition.
+
+{categories}
+
+Rules:
+- Choose the single category that best explains why the case was raised.
+- Use the category name exactly as written in the list.
+- Give a one-sentence reason, under 300 characters, that refers to the facts in the summary.
+
+Return a single JSON object and nothing else, in exactly this format:
+{"RCA_Category": "<category name>", "RCA_Reason": "<one-sentence reason>"}
+
+<case_summary>
+{summary}
+</case_summary>

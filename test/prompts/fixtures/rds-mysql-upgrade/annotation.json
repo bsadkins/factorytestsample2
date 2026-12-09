@@ -1,0 +1,33 @@
+{
+  "description": "Fictional case for prompt regression tests. Not real customer data.",
+  "case": {
+    "caseId": "case-111122223333-muen-2026-3d4e5f6a7b8c9d0e",
+    "displayId": "17100000004",
+    "subject": "RDS MySQL 5.7 end of standard support",
+    "serviceCode": "amazon-relational-database-service-mysql",
+    "status": "resolved"
+  },
+  "annotation": {
+    "caseId": "case-111122223333-muen-2026-3d4e5f6a7b8c9d0e",
+    "communicationCount": 3,
+    "communications": [
+      {
+        "timeCreated": "2026-05-05T11:00:00Z",
+        "submittedBy": "ops-team@example.com",
+        "body": "We run a production RDS for MySQL 5.7 instance (example-orders-db). We received a notice about end of standard support. Will we be charged for Extended Support? What is the recommended way to upgrade to 8.0 and how much downtime should we expect?"
+      },
+      {
+        "timeCreated": "2026-05-05T12:30:00Z",
+        "submittedBy": "Amazon Web Services",
+        "body": "Hello, RDS for MySQL 5.7 has reached the end of standard support, and instances still running it are automatically enrolled in RDS Extended Support, which is charged per vCPU hour. To upgrade, I recommend an RDS Blue/Green Deployment: it creates a staging copy running MySQL 8.0 that stays in sync, lets you test your application against it, and then switches over, typically in under a minute. Run the upgrade prechecks first to find incompatible objects."
+      },
+      {
+        "timeCreated": "2026-05-06T09:10:00Z",
+        "submittedBy": "ops-team@example.com",
+        "body": "Thanks, that answers our questions. We have scheduled a blue/green upgrade for next week. You can close the case."
+      }
+    ],
+    "annotationText": "[2026-05-05T11:00:00Z] ops-team@example.com:\nWe run a production RDS for MySQL 5.7 instance (example-orders-db). We received a notice about end of standard support. Will we be charged for Extended Support? What is the recommended way to upgrade to 8.0 and how much downtime should we expect?\n\n[2026-05-05T12:30:00Z] Amazon Web Services:\nHello, RDS for MySQL 5.7 has reached the end of standard support, and instances still running it are automatically enrolled in RDS Extended Support, which is charged per vCPU hour. To upgrade, I recommend an RDS Blue/Green Deployment: it creates a staging copy running MySQL 8.0 that stays in sync, lets you test your application against it, and then switches over, typically in under a minute. Run the upgrade prechecks first to find incompatible objects.\n\n[2026-05-06T09:10:00Z] ops-team@example.com:\nThanks, that answers our questions. We have scheduled a blue/green upgrade for next week. You can close the case.",
+    "retrievedAt": "2026-06-01T00:00:00Z"
+  }
+}

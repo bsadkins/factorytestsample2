@@ -1,0 +1,48 @@
+{
+  "description": "Canned model outputs for offline tests. 'good' outputs must parse as-is; 'repairable' outputs must parse after cleaning; 'invalid' outputs must trigger the corrective retry.",
+  "expected": {
+    "RCA_Category": "Development Issue",
+    "Lifecycle_Category": "Load Testing",
+    "Case_Summary": "The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal."
+  },
+  "summary": {
+    "good": "The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal.",
+    "repairable": [
+      "Here is the summary of the case:\n\nThe customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal.",
+      "## Case Summary\n\n**Summary:** The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal.\n\n(Character count: 628)",
+      "```\nThe customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal.\n```\n\nCharacter count: 628 characters\nSelf-check: 4-6 sentences, within 600-650 characters.",
+      "The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal. (628 characters)",
+      "The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic. Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds. The impacted services were Elastic Load Balancing and Amazon ECS. Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold. After the change, scale-out events completed without 504 errors and latency returned to normal. This additional closing sentence repeats the outcome and pushes the response past the limit."
+    ],
+    "invalid": [
+      "The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic.",
+      "",
+      "The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic; Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds; The impacted services were Elastic Load Balancing and Amazon ECS; Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold; After the change, scale-out events completed without 504 errors and latency returned to normal; The customer reported intermittent HTTP 504 errors from an Application Load Balancer in front of an Amazon ECS service on AWS Fargate after each scale-out event during peak traffic; Load balancer access logs showed new targets failing health checks because the application took about 90 seconds to warm up, while the health check grace period was 30 seconds; The impacted services were Elastic Load Balancing and Amazon ECS; Support advised raising the grace period to 120 seconds and tuning the health check interval and threshold; After the change, scale-out events completed without 504 errors and latency returned to normal;"
+    ]
+  },
+  "rca": {
+    "good": "{\"RCA_Category\": \"Development Issue\", \"RCA_Reason\": \"The ECS service health check grace period was shorter than the application's warm-up time, a customer configuration defect.\"}",
+    "repairable": [
+      "```json\n{\n  \"RCA_Category\": \"Development Issue\",\n  \"RCA_Reason\": \"The ECS service health check grace period was shorter than the application's warm-up time, a customer configuration defect.\"\n}\n```",
+      "Based on the summary, the best fit is shown below.\n\n{\"RCA_Category\": \"development issue\", \"RCA_Reason\": \"The ECS service health check grace period was shorter than the application's warm-up time, a customer configuration defect.\"}\n\nLet me know if you need more detail."
+    ],
+    "invalid": [
+      "{\"RCA_Category\": \"Configuration Error\", \"RCA_Reason\": \"The ECS service health check grace period was shorter than the application's warm-up time, a customer configuration defect.\"}",
+      "The root cause category is Development Issue.",
+      "{\"RCA_Category\": \"Development Issue\", \"RCA_Reason\": \"\"}",
+      "{\"RCA_Category\": \"Development Issue\", \"RCA_Reason\": "
+    ]
+  },
+  "lifecycle": {
+    "good": "{\"Lifecycle_Category\": \"Load Testing\", \"Lifecycle_Reason\": \"Load testing scale-out events would have exposed the slow warm-up and short grace period before production traffic did.\"}",
+    "repairable": [
+      "```json\n{\"Lifecycle_Category\": \"Load Testing\", \"Lifecycle_Reason\": \"Load testing scale-out events would have exposed the slow warm-up and short grace period before production traffic did.\"}\n```",
+      "Answer: {\"Lifecycle_Category\": \" LOAD TESTING \", \"Lifecycle_Reason\": \"Load testing scale-out events would have exposed the slow warm-up and short grace period before production traffic did.\"}"
+    ],
+    "invalid": [
+      "{\"Lifecycle_Category\": \"Health Checks\", \"Lifecycle_Reason\": \"Load testing scale-out events would have exposed the slow warm-up and short grace period before production traffic did.\"}",
+      "{\"RCA_Category\": \"Development Issue\", \"RCA_Reason\": \"The ECS service health check grace period was shorter than the application's warm-up time, a customer configuration defect.\"}",
+      "I cannot classify this case."
+    ]
+  }
+}

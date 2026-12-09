@@ -1,0 +1,48 @@
+{
+  "description": "Canned model outputs for offline tests. 'good' outputs must parse as-is; 'repairable' outputs must parse after cleaning; 'invalid' outputs must trigger the corrective retry.",
+  "expected": {
+    "RCA_Category": "Upgrade Management",
+    "Lifecycle_Category": "Risk Evaluation",
+    "Case_Summary": "The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered."
+  },
+  "summary": {
+    "good": "The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered.",
+    "repairable": [
+      "Here is the summary of the case:\n\nThe customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered.",
+      "## Case Summary\n\n**Summary:** The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered.\n\n(Character count: 612)",
+      "```\nThe customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered.\n```\n\nCharacter count: 612 characters\nSelf-check: 4-6 sentences, within 600-650 characters.",
+      "The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered. (612 characters)",
+      "The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply. They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first. The service involved was Amazon RDS. Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime. The customer scheduled the upgrade and closed the case once their questions were answered. This additional closing sentence repeats the outcome and pushes the response past the limit."
+    ],
+    "invalid": [
+      "The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply.",
+      "",
+      "The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply; They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first; The service involved was Amazon RDS; Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime; The customer scheduled the upgrade and closed the case once their questions were answered; The customer asked how to handle the end of standard support for Amazon RDS for MySQL 5.7 on a production database and whether Extended Support charges would apply; They wanted to know the upgrade path to MySQL 8.0, likely downtime and how to test application compatibility on a staging copy first; The service involved was Amazon RDS; Support explained the support timeline and Extended Support pricing, and recommended a blue/green deployment to rehearse the major version upgrade and switch over with minimal downtime; The customer scheduled the upgrade and closed the case once their questions were answered;"
+    ]
+  },
+  "rca": {
+    "good": "{\"RCA_Category\": \"Upgrade Management\", \"RCA_Reason\": \"The case concerned planning the upgrade of an RDS for MySQL 5.7 engine reaching end of standard support.\"}",
+    "repairable": [
+      "```json\n{\n  \"RCA_Category\": \"Upgrade Management\",\n  \"RCA_Reason\": \"The case concerned planning the upgrade of an RDS for MySQL 5.7 engine reaching end of standard support.\"\n}\n```",
+      "Based on the summary, the best fit is shown below.\n\n{\"RCA_Category\": \"upgrade management\", \"RCA_Reason\": \"The case concerned planning the upgrade of an RDS for MySQL 5.7 engine reaching end of standard support.\"}\n\nLet me know if you need more detail."
+    ],
+    "invalid": [
+      "{\"RCA_Category\": \"End of Life\", \"RCA_Reason\": \"The case concerned planning the upgrade of an RDS for MySQL 5.7 engine reaching end of standard support.\"}",
+      "The root cause category is Upgrade Management.",
+      "{\"RCA_Category\": \"Upgrade Management\", \"RCA_Reason\": \"\"}",
+      "{\"RCA_Category\": \"Upgrade Management\", \"RCA_Reason\": "
+    ]
+  },
+  "lifecycle": {
+    "good": "{\"Lifecycle_Category\": \"Risk Evaluation\", \"Lifecycle_Reason\": \"Regularly assessing engine end-of-life dates would have planned the upgrade before Extended Support charges applied.\"}",
+    "repairable": [
+      "```json\n{\"Lifecycle_Category\": \"Risk Evaluation\", \"Lifecycle_Reason\": \"Regularly assessing engine end-of-life dates would have planned the upgrade before Extended Support charges applied.\"}\n```",
+      "Answer: {\"Lifecycle_Category\": \" RISK EVALUATION \", \"Lifecycle_Reason\": \"Regularly assessing engine end-of-life dates would have planned the upgrade before Extended Support charges applied.\"}"
+    ],
+    "invalid": [
+      "{\"Lifecycle_Category\": \"Upgrades\", \"Lifecycle_Reason\": \"Regularly assessing engine end-of-life dates would have planned the upgrade before Extended Support charges applied.\"}",
+      "{\"RCA_Category\": \"Upgrade Management\", \"RCA_Reason\": \"The case concerned planning the upgrade of an RDS for MySQL 5.7 engine reaching end of standard support.\"}",
+      "I cannot classify this case."
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "description": "Canned model outputs for offline tests. 'good' outputs must parse as-is; 'repairable' outputs must parse after cleaning; 'invalid' outputs must trigger the corrective retry.",
+  "expected": {
+    "RCA_Category": "ICE Error",
+    "Lifecycle_Category": "Architecture",
+    "Case_Summary": "The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule."
+  },
+  "summary": {
+    "good": "The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule.",
+    "repairable": [
+      "Here is the summary of the case:\n\nThe customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule.",
+      "## Case Summary\n\n**Summary:** The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule.\n\n(Character count: 620)",
+      "```\nThe customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule.\n```\n\nCharacter count: 620 characters\nSelf-check: 4-6 sentences, within 600-650 characters.",
+      "The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule. (620 characters)",
+      "The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours. The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool. The impacted service was Amazon EC2. Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs. After adding two subnets, the instances launched and the distributed training run started on schedule. This additional closing sentence repeats the outcome and pushes the response past the limit."
+    ],
+    "invalid": [
+      "The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours.",
+      "",
+      "The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours; The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool; The impacted service was Amazon EC2; Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs; After adding two subnets, the instances launched and the distributed training run started on schedule; The customer could not launch p4d.24xlarge instances for a training cluster in a single Availability Zone and received InsufficientInstanceCapacity errors from the RunInstances API for several hours; The Auto Scaling group was pinned to one subnet, so every retry targeted the same constrained capacity pool; The impacted service was Amazon EC2; Support explained the capacity constraint and recommended spreading the group across several Availability Zones and using On-Demand Capacity Reservations for planned jobs; After adding two subnets, the instances launched and the distributed training run started on schedule;"
+    ]
+  },
+  "rca": {
+    "good": "{\"RCA_Category\": \"ICE Error\", \"RCA_Reason\": \"AWS lacked p4d.24xlarge capacity in the single Availability Zone the Auto Scaling group used.\"}",
+    "repairable": [
+      "```json\n{\n  \"RCA_Category\": \"ICE Error\",\n  \"RCA_Reason\": \"AWS lacked p4d.24xlarge capacity in the single Availability Zone the Auto Scaling group used.\"\n}\n```",
+      "Based on the summary, the best fit is shown below.\n\n{\"RCA_Category\": \"ice error\", \"RCA_Reason\": \"AWS lacked p4d.24xlarge capacity in the single Availability Zone the Auto Scaling group used.\"}\n\nLet me know if you need more detail."
+    ],
+    "invalid": [
+      "{\"RCA_Category\": \"Capacity Error\", \"RCA_Reason\": \"AWS lacked p4d.24xlarge capacity in the single Availability Zone the Auto Scaling group used.\"}",
+      "The root cause category is ICE Error.",
+      "{\"RCA_Category\": \"ICE Error\", \"RCA_Reason\": \"\"}",
+      "{\"RCA_Category\": \"ICE Error\", \"RCA_Reason\": "
+    ]
+  },
+  "lifecycle": {
+    "good": "{\"Lifecycle_Category\": \"Architecture\", \"Lifecycle_Reason\": \"Spreading the Auto Scaling group across several Availability Zones would have avoided the single constrained capacity pool.\"}",
+    "repairable": [
+      "```json\n{\"Lifecycle_Category\": \"Architecture\", \"Lifecycle_Reason\": \"Spreading the Auto Scaling group across several Availability Zones would have avoided the single constrained capacity pool.\"}\n```",
+      "Answer: {\"Lifecycle_Category\": \" ARCHITECTURE \", \"Lifecycle_Reason\": \"Spreading the Auto Scaling group across several Availability Zones would have avoided the single constrained capacity pool.\"}"
+    ],
+    "invalid": [
+      "{\"Lifecycle_Category\": \"Multi-AZ\", \"Lifecycle_Reason\": \"Spreading the Auto Scaling group across several Availability Zones would have avoided the single constrained capacity pool.\"}",
+      "{\"RCA_Category\": \"ICE Error\", \"RCA_Reason\": \"AWS lacked p4d.24xlarge capacity in the single Availability Zone the Auto Scaling group used.\"}",
+      "I cannot classify this case."
+    ]
+  }
+}

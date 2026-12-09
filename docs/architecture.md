@@ -242,7 +242,7 @@ A Standard workflow per case gives built-in retries with back-off and jitter on 
 - **Exactly-once analysis.** Case Retrieval skips any case already in the processed bucket, so Bedrock is never invoked again for a processed case. Reprocessing is a deliberate, scripted action.
 - **Templates as a layer.** Prompt templates ship in a Lambda layer built from `src/templates/`, so changing a template and running `cdk deploy` publishes a new layer version automatically.
 - **Single source of truth for categories.** The RCA and lifecycle lists are defined once in `src/lambda/common/categories.py`. They are rendered into the templates' `{categories}` placeholder at run time, and used by the output validation, the MCP tool schemas and the generated taxonomy docs.
-- **ARM64 and local bundling.** Functions run on Graviton for lower cost. Assets are bundled with `pip` for the Linux ARM64 platform from hash-pinned requirements, so Docker is only a fallback.
+- **ARM64 and local bundling.** Functions run on Graviton for lower cost. Assets are bundled locally with `pip` for the Linux ARM64 platform from hash-pinned requirements, so no Docker or Finch is needed.
 - **Optional stacks.** Analytics and the MCP server are separate stacks, so you can run the pipeline alone and add query interfaces later.
 
 ## Security considerations

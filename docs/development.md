@@ -25,7 +25,6 @@ This guide is for people changing the solution: setting up a workstation, findin
 | Node.js | 20 or later (CI uses 22) | |
 | Python | 3.12 | The Lambda runtime. Tests, linting and bundling all use it. |
 | Git | Any recent version | |
-| Docker or Finch | Optional for development | Lambda code and layers are bundled locally without containers. The CDK falls back to the SAM build image only if local bundling fails, for example when `pip` cannot download the Linux arm64 wheels. |
 | AWS CLI v2 | Only for deploying | See [installation.md](installation.md). |
 
 The AWS CDK CLI is a pinned development dependency; always run it as `npx cdk` so the repository's version is used.
@@ -311,7 +310,7 @@ To change a version:
    npm run verify
    ```
 
-The layer is built for Python 3.12 on Linux arm64 with `--only-binary=:all:`, so every runtime dependency must publish a `manylinux2014_aarch64` (or compatible) wheel. If synth falls back to Docker or fails while building the dependencies layer, a dependency probably has no such wheel.
+The layer is built for Python 3.12 on Linux arm64 with `--only-binary=:all:`, so every runtime dependency must publish a `manylinux2014_aarch64` (or compatible) wheel. If synth fails with `LocalBundlingError` while building the dependencies layer and PyPI is reachable, a dependency probably has no such wheel.
 
 ## Updating Node.js dependencies
 

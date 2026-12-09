@@ -54,9 +54,8 @@ The member-account role is deployed automatically to the targeted OUs through th
 |-------------|-------------------|-------|
 | Node.js and npm | Node.js 20 LTS or later | `node --version` |
 | AWS CDK v2 CLI | Pinned in `package.json` (`aws-cdk` 2.1149.0) and installed by `npm ci`; always run it as `npx cdk` | `npx cdk --version` |
-| Python | 3.12 or later, with `venv` and `pip` | `python3 --version` |
+| Python | 3.12 or later, with `venv` and `pip`. Lambda code and layers are bundled locally with `pip` (Linux ARM64 wheels from PyPI), so the machine needs PyPI access; Docker and Finch are not needed. | `python3 --version` |
 | AWS CLI | v2 | `aws --version` |
-| Docker or Finch | Optional. Lambda assets are bundled locally with `pip`, which downloads Linux ARM64 wheels from PyPI, so the build machine needs access to PyPI. Docker or Finch is only used as a fallback if local bundling fails. | `docker --version` |
 | AWS credentials | For the **management account**, with the permissions in [permissions.md](permissions.md#deploying-principal) | `aws sts get-caller-identity` |
 | AWS Support plan | Business or Enterprise Support on the member accounts you want to analyse. Accounts without one are skipped and counted. | AWS Support Center in each account |
 | Amazon Bedrock | Claude Haiku 4.5 (or Claude Sonnet 4.5) available through the global cross-Region inference profile in your Region | `aws bedrock list-inference-profiles --region <region> --query "inferenceProfileSummaries[?contains(inferenceProfileId,'global.anthropic.claude-haiku-4-5')].inferenceProfileId"` |

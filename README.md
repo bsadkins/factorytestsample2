@@ -81,7 +81,7 @@ Bedrock, Lambda and Step Functions costs grow linearly with case volume. Athena 
 ## Prerequisites
 
 - **Node.js 20 LTS or later** and npm. The AWS CDK v2 CLI version is pinned in `package.json`; run it with `npx cdk`.
-- **Python 3.12 or later**. Lambda assets are bundled locally with `pip` (downloading Linux ARM64 wheels, so the build machine needs access to PyPI). Docker or Finch is only needed as a fallback if local bundling fails.
+- **Python 3.12 or later**. Lambda assets are bundled locally with `pip` (downloading Linux ARM64 wheels, so the build machine needs access to PyPI). Docker and Finch are not needed.
 - **AWS CLI v2**, authenticated to the **management account**, with the deployment permissions listed in [docs/permissions.md](docs/permissions.md).
 - **Business or Enterprise Support** on the member accounts you want to analyse.
 - **Trusted access for CloudFormation StackSets** turned on in AWS Organizations:

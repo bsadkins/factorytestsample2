@@ -221,8 +221,9 @@ export function validateConfig(raw: unknown, source = 'config'): CaseInsightsCon
     mcpAllowedPrincipals: list(
       'mcpAllowedPrincipals',
       CONFIG_DEFAULTS.mcpAllowedPrincipals,
-      /^arn:aws[a-z-]*:(iam|sts)::\d{12}:(role|user|assumed-role)\/[\w+=,.@/-]+$/,
-      'IAM role or user ARNs',
+      /^arn:aws[a-z-]*:iam::\d{12}:(role|user)\/[\w+=,.@/-]+$/,
+      // The API policy matches aws:PrincipalArn, which is the role ARN even for an assumed-role session.
+      'IAM role or user ARNs (not assumed-role session ARNs)',
     ),
     schedules,
     dlqMaxReceiveCount: int('dlqMaxReceiveCount', CONFIG_DEFAULTS.dlqMaxReceiveCount, 1, 20),

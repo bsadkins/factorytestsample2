@@ -24,7 +24,8 @@ export function buildCaseInsights(app: App, config: CaseInsightsConfig): CaseIns
     env,
     config,
     description: description('pipeline, storage and observability'),
-    terminationProtection: config.environment === 'prod',
+    // No termination protection: the documented `cdk destroy --all` teardown must work, and prod data
+    // survives it because buckets, the KMS key and the idempotency table are retained.
   });
 
   const memberRole = new CaseInsightsMemberRoleStackSet(app, names.memberRoleStack, {

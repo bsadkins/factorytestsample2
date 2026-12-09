@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
 
+from aws_lambda_powertools import Metrics
+
 from common.bedrock import invoke_bedrock
 from common.categories import LIFECYCLE_CATEGORIES, RCA_CATEGORIES, UNCLASSIFIED
 from mcp_server.athena_runner import QueryResult, run_query, table_reference
@@ -68,9 +70,10 @@ class Tool:
 
 @dataclass
 class ToolContext:
-    """Per-request execution budget."""
+    """Per-request execution budget, and where Bedrock usage metrics are recorded."""
 
     deadline: float
+    metrics: Metrics | None = None
 
     def remaining(self) -> float:
         """Seconds left before the API Gateway integration timeout."""
@@ -93,10 +96,14 @@ def _parse_date(value: str, name: str) -> date:
         raise InvalidArgumentsError(f"{name} is not a valid date") from exc
 
 
+# try() turns a malformed timeCreated into NULL, so one bad record cannot fail a whole query.
+CASE_TIMESTAMP = "try(from_iso8601_timestamp(timecreated))"
+
+
 def build_where(args: Mapping[str, Any], extra: Mapping[str, str] | None = None) -> str:
     """Build a ``WHERE`` clause from validated filter arguments."""
     clauses: list[str] = []
-    timestamp = "from_iso8601_timestamp(timecreated)"
+    timestamp = CASE_TIMESTAMP
     start = _parse_date(args["start_date"], "start_date") if args.get("start_date") else None
     end = _parse_date(args["end_date"], "end_date") if args.get("end_date") else None
     if start and end and start > end:
@@ -146,7 +153,7 @@ def analyze_with_bedrock(args: dict[str, Any], ctx: ToolContext) -> dict[str, An
     prompt = args["prompt"]
     if args.get("context"):
         prompt = f"{prompt}\n\n<data>\n{args['context']}\n</data>"
-    response = invoke_bedrock(prompt, system=ANALYST_SYSTEM_PROMPT, temperature=0.2)
+    response = invoke_bedrock(prompt, system=ANALYST_SYSTEM_PROMPT, temperature=0.2, metrics=ctx.metrics)
     return {"analysis": response.text, "model_id": response.model_id}
 
 
@@ -196,15 +203,15 @@ def analyze_case_summaries(args: dict[str, Any], ctx: ToolContext) -> dict[str, 
         f"{args['start_date']} and {args['end_date']}, one per line: date | service | severity | RCA category | "
         f"lifecycle category | summary.\n\n<cases>\n" + "\n".join(lines) + "\n</cases>"
     )
-    response = invoke_bedrock(prompt, system=ANALYST_SYSTEM_PROMPT, temperature=0.2)
+    response = invoke_bedrock(prompt, system=ANALYST_SYSTEM_PROMPT, temperature=0.2, metrics=ctx.metrics)
     return {"case_count": len(lines), "analysis": response.text, "model_id": response.model_id}
 
 
 def get_temporal_patterns(args: dict[str, Any], ctx: ToolContext) -> dict[str, Any]:
     """Return day-of-week, week-of-month and monthly case counts in one CTE query."""
     sql = (
-        f"WITH cases AS (SELECT from_iso8601_timestamp(timecreated) AS ts FROM {table_reference()} "
-        f"{build_where(args)}) "
+        f"WITH parsed AS (SELECT {CASE_TIMESTAMP} AS ts FROM {table_reference()} {build_where(args)}), "
+        "cases AS (SELECT ts FROM parsed WHERE ts IS NOT NULL) "
         "SELECT 'day_of_week' AS dimension, CAST(day_of_week(ts) AS varchar) AS bucket, "
         "date_format(ts, '%W') AS label, count(*) AS case_count FROM cases GROUP BY 2, 3 "
         "UNION ALL "
@@ -306,10 +313,10 @@ def get_service_trends(args: dict[str, Any], ctx: ToolContext) -> dict[str, Any]
     granularity = args["granularity"]
     sql = (
         f"WITH filtered AS (SELECT coalesce(servicecode, 'unknown') AS service_code, rca_category, "
-        f"date_trunc('{granularity}', from_iso8601_timestamp(timecreated)) AS period "
+        f"date_trunc('{granularity}', {CASE_TIMESTAMP}) AS period "
         f"FROM {table_reference()} {build_where(args)}) "
         "SELECT service_code, CAST(CAST(period AS date) AS varchar) AS period, rca_category, count(*) AS case_count "
-        "FROM filtered GROUP BY 1, 2, 3 ORDER BY 2, 4 DESC"
+        "FROM filtered WHERE period IS NOT NULL GROUP BY 1, 2, 3 ORDER BY 2, 4 DESC"
     )
     rows = _query(sql, ctx, max_rows=args["limit"])
     trends: list[dict[str, Any]] = [{**row, "case_count": _int(row.get("case_count"))} for row in rows.rows]

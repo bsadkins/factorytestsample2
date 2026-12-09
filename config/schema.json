@@ -129,7 +129,8 @@
     "mcpAllowedPrincipals": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "pattern": "^arn:aws[a-z-]*:iam::\\d{12}:(role|user)/[\\w+=,.@/-]+$"
       },
       "default": []
     },

@@ -1,0 +1,48 @@
+{
+  "description": "Canned model outputs for offline tests. 'good' outputs must parse as-is; 'repairable' outputs must parse after cleaning; 'invalid' outputs must trigger the corrective retry.",
+  "expected": {
+    "RCA_Category": "Limit reached",
+    "Lifecycle_Category": "Event Management",
+    "Case_Summary": "During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day."
+  },
+  "summary": {
+    "good": "During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day.",
+    "repairable": [
+      "Here is the summary of the case:\n\nDuring a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day.",
+      "## Case Summary\n\n**Summary:** During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day.\n\n(Character count: 622)",
+      "```\nDuring a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day.\n```\n\nCharacter count: 622 characters\nSelf-check: 4-6 sentences, within 600-650 characters.",
+      "During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day. (622 characters)",
+      "During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients. CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it. The impacted service was AWS Lambda. Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric. Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day. This additional closing sentence repeats the outcome and pushes the response past the limit."
+    ],
+    "invalid": [
+      "During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients.",
+      "",
+      "During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients; CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it; The impacted service was AWS Lambda; Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric; Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day; During a product launch the customer saw AWS Lambda invocations fail with TooManyRequestsException, and API Gateway returned 429 and 502 responses to mobile clients; CloudWatch metrics showed concurrent executions pinned at the account limit of 1,000 in the Region, with one function consuming most of it; The impacted service was AWS Lambda; Support raised the concurrent executions quota to 5,000 and advised reserved concurrency for critical functions plus alarms on the ConcurrentExecutions metric; Once the quota increase was applied, errors stopped and the launch traffic was served normally for the rest of the day;"
+    ]
+  },
+  "rca": {
+    "good": "{\"RCA_Category\": \"Limit reached\", \"RCA_Reason\": \"The account reached its Lambda concurrent executions quota during the launch and the quota had to be raised.\"}",
+    "repairable": [
+      "```json\n{\n  \"RCA_Category\": \"Limit reached\",\n  \"RCA_Reason\": \"The account reached its Lambda concurrent executions quota during the launch and the quota had to be raised.\"\n}\n```",
+      "Based on the summary, the best fit is shown below.\n\n{\"RCA_Category\": \"limit reached\", \"RCA_Reason\": \"The account reached its Lambda concurrent executions quota during the launch and the quota had to be raised.\"}\n\nLet me know if you need more detail."
+    ],
+    "invalid": [
+      "{\"RCA_Category\": \"Quota Exhaustion\", \"RCA_Reason\": \"The account reached its Lambda concurrent executions quota during the launch and the quota had to be raised.\"}",
+      "The root cause category is Limit reached.",
+      "{\"RCA_Category\": \"Limit reached\", \"RCA_Reason\": \"\"}",
+      "{\"RCA_Category\": \"Limit reached\", \"RCA_Reason\": "
+    ]
+  },
+  "lifecycle": {
+    "good": "{\"Lifecycle_Category\": \"Event Management\", \"Lifecycle_Reason\": \"Planning for the known launch peak, including quota reviews, would have raised the limit before traffic arrived.\"}",
+    "repairable": [
+      "```json\n{\"Lifecycle_Category\": \"Event Management\", \"Lifecycle_Reason\": \"Planning for the known launch peak, including quota reviews, would have raised the limit before traffic arrived.\"}\n```",
+      "Answer: {\"Lifecycle_Category\": \" EVENT MANAGEMENT \", \"Lifecycle_Reason\": \"Planning for the known launch peak, including quota reviews, would have raised the limit before traffic arrived.\"}"
+    ],
+    "invalid": [
+      "{\"Lifecycle_Category\": \"Capacity Planning\", \"Lifecycle_Reason\": \"Planning for the known launch peak, including quota reviews, would have raised the limit before traffic arrived.\"}",
+      "{\"RCA_Category\": \"Limit reached\", \"RCA_Reason\": \"The account reached its Lambda concurrent executions quota during the launch and the quota had to be raised.\"}",
+      "I cannot classify this case."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": "Fictional case for prompt regression tests. Not real customer data.",
+  "case": {
+    "caseId": "case-111122223333-muen-2026-0a1b2c3d4e5f6a7b",
+    "displayId": "17100000001",
+    "subject": "Intermittent 504 errors from ALB after ECS scale-out",
+    "serviceCode": "elastic-load-balancing",
+    "status": "resolved"
+  },
+  "annotation": {
+    "caseId": "case-111122223333-muen-2026-0a1b2c3d4e5f6a7b",
+    "communicationCount": 4,
+    "communications": [
+      {
+        "timeCreated": "2026-02-03T09:12:00Z",
+        "submittedBy": "ops-team@example.com",
+        "body": "Hi, since yesterday our public API behind an Application Load Balancer returns intermittent HTTP 504 Gateway Timeout errors. It seems to happen every time our ECS service on Fargate scales out. Target group is example-api-tg. Can you help us understand why?"
+      },
+      {
+        "timeCreated": "2026-02-03T10:05:00Z",
+        "submittedBy": "Amazon Web Services",
+        "body": "Hello, thank you for contacting AWS Support. I reviewed the load balancer access logs and target group metrics for the period you mentioned. New tasks are registered and start receiving traffic, but they fail health checks for roughly 90 seconds while the application loads its cache. Your ECS service health check grace period is set to 30 seconds, so tasks are marked unhealthy and replaced, and in-flight requests time out. I recommend raising healthCheckGracePeriodSeconds to 120 and increasing the health check interval to 15 seconds with a healthy threshold of 3."
+      },
+      {
+        "timeCreated": "2026-02-03T14:40:00Z",
+        "submittedBy": "ops-team@example.com",
+        "body": "We updated the service with a 120 second grace period and the new health check settings, then ran a scale-out test. No 504 errors so far."
+      },
+      {
+        "timeCreated": "2026-02-04T08:30:00Z",
+        "submittedBy": "Amazon Web Services",
+        "body": "Great to hear. The metrics confirm that HTTPCode_ELB_5XX_Count stayed at zero during last night's scale-out events. I will mark this case as resolved; reply if the errors return."
+      }
+    ],
+    "annotationText": "[2026-02-03T09:12:00Z] ops-team@example.com:\nHi, since yesterday our public API behind an Application Load Balancer returns intermittent HTTP 504 Gateway Timeout errors. It seems to happen every time our ECS service on Fargate scales out. Target group is example-api-tg. Can you help us understand why?\n\n[2026-02-03T10:05:00Z] Amazon Web Services:\nHello, thank you for contacting AWS Support. I reviewed the load balancer access logs and target group metrics for the period you mentioned. New tasks are registered and start receiving traffic, but they fail health checks for roughly 90 seconds while the application loads its cache. Your ECS service health check grace period is set to 30 seconds, so tasks are marked unhealthy and replaced, and in-flight requests time out. I recommend raising healthCheckGracePeriodSeconds to 120 and increasing the health check interval to 15 seconds with a healthy threshold of 3.\n\n[2026-02-03T14:40:00Z] ops-team@example.com:\nWe updated the service with a 120 second grace period and the new health check settings, then ran a scale-out test. No 504 errors so far.\n\n[2026-02-04T08:30:00Z] Amazon Web Services:\nGreat to hear. The metrics confirm that HTTPCode_ELB_5XX_Count stayed at zero during last night's scale-out events. I will mark this case as resolved; reply if the errors return.",
+    "retrievedAt": "2026-06-01T00:00:00Z"
+  }
+}

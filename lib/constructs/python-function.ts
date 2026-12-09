@@ -133,6 +133,8 @@ export class CaseInsightsFunction extends Construct {
         POWERTOOLS_SERVICE_NAME: props.service,
         POWERTOOLS_METRICS_NAMESPACE: names.metricNamespace,
         POWERTOOLS_LOG_LEVEL: 'INFO',
+        // Handler results can include case summaries (PII); keep them out of X-Ray trace metadata.
+        POWERTOOLS_TRACER_CAPTURE_RESPONSE: 'false',
         TEMPLATES_DIR: '/opt/templates',
         ...props.environment,
       },

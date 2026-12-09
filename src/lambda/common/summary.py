@@ -78,7 +78,7 @@ def fit_to_length(text: str) -> str:
     if len(text) <= SUMMARY_MAX_CHARS:
         return text
     window = text[: SUMMARY_MAX_CHARS + 1]
-    for match in reversed(list(re.finditer(r"[.!?](\s|$)", window))):
+    for match in reversed(list(re.finditer(r"[.!?]\s", window))):
         candidate = window[: match.start() + 1].strip()
         if len(candidate) >= SUMMARY_MIN_CHARS:
             return candidate

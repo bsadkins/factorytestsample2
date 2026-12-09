@@ -1,0 +1,33 @@
+{
+  "description": "Fictional case for prompt regression tests. Not real customer data.",
+  "case": {
+    "caseId": "case-111122223333-muen-2026-2c3d4e5f6a7b8c9d",
+    "displayId": "17100000003",
+    "subject": "InsufficientInstanceCapacity for p4d.24xlarge",
+    "serviceCode": "amazon-elastic-compute-cloud-linux",
+    "status": "resolved"
+  },
+  "annotation": {
+    "caseId": "case-111122223333-muen-2026-2c3d4e5f6a7b8c9d",
+    "communicationCount": 3,
+    "communications": [
+      {
+        "timeCreated": "2026-04-21T13:02:00Z",
+        "submittedBy": "ops-team@example.com",
+        "body": "Our Auto Scaling group for ML training cannot launch p4d.24xlarge instances. Activity history shows: We currently do not have sufficient p4d.24xlarge capacity in the Availability Zone you requested (InsufficientInstanceCapacity). It has been failing for three hours."
+      },
+      {
+        "timeCreated": "2026-04-21T13:40:00Z",
+        "submittedBy": "Amazon Web Services",
+        "body": "Hello, I understand how disruptive this is. Capacity for this instance type is currently constrained in the Availability Zone your group uses. Because the Auto Scaling group is configured with a single subnet, every retry targets the same zone. I recommend adding subnets in at least two more Availability Zones and, for planned training jobs, using On-Demand Capacity Reservations so capacity is guaranteed when you need it."
+      },
+      {
+        "timeCreated": "2026-04-21T15:15:00Z",
+        "submittedBy": "ops-team@example.com",
+        "body": "We added two more subnets to the group. Instances launched in another AZ within a few minutes and the training job is running. We will look into capacity reservations for next month's runs."
+      }
+    ],
+    "annotationText": "[2026-04-21T13:02:00Z] ops-team@example.com:\nOur Auto Scaling group for ML training cannot launch p4d.24xlarge instances. Activity history shows: We currently do not have sufficient p4d.24xlarge capacity in the Availability Zone you requested (InsufficientInstanceCapacity). It has been failing for three hours.\n\n[2026-04-21T13:40:00Z] Amazon Web Services:\nHello, I understand how disruptive this is. Capacity for this instance type is currently constrained in the Availability Zone your group uses. Because the Auto Scaling group is configured with a single subnet, every retry targets the same zone. I recommend adding subnets in at least two more Availability Zones and, for planned training jobs, using On-Demand Capacity Reservations so capacity is guaranteed when you need it.\n\n[2026-04-21T15:15:00Z] ops-team@example.com:\nWe added two more subnets to the group. Instances launched in another AZ within a few minutes and the training job is running. We will look into capacity reservations for next month's runs.",
+    "retrievedAt": "2026-06-01T00:00:00Z"
+  }
+}

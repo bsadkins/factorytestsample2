@@ -76,7 +76,7 @@ def _call_tool(params: dict[str, Any], deadline: float) -> dict[str, Any]:
     metrics.add_metric(name="McpToolCalls", unit=MetricUnit.Count, value=1)
     started = time.perf_counter()
     try:
-        result = call_tool(name, params.get("arguments"), ToolContext(deadline=deadline))
+        result = call_tool(name, params.get("arguments"), ToolContext(deadline=deadline, metrics=metrics))
     except KeyError as exc:
         raise JsonRpcError(INVALID_PARAMS, f"Unknown tool: {name}") from exc
     except InvalidArgumentsError as exc:
